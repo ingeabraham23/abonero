@@ -8,10 +8,10 @@ export default function Visualizar() {
     const [registros, setRegistros] = useState([]);
     const navigate = useNavigate();
 
-    // 🔥 refs dinámicos para cada tarjeta
+    // refs dinámicos para cada tarjeta
     const cardRefs = useRef({});
 
-    // 🔥 cargar registros + pagos
+    // argar registros + pagos
     useEffect(() => {
         const cargar = async () => {
             const regs = await db.registros.toArray();
@@ -72,7 +72,7 @@ export default function Visualizar() {
         const confirmar = window.confirm("¿Eliminar este registro y todos sus pagos?");
         if (!confirmar) return;
 
-        // 🔥 eliminar pagos relacionados
+        // eliminar pagos relacionados
         const pagos = await db.pagos
             .where("registroId")
             .equals(id)
@@ -82,10 +82,10 @@ export default function Visualizar() {
             await db.pagos.delete(p.id);
         }
 
-        // 🔥 eliminar registro
+        // liminar registro
         await db.registros.delete(id);
 
-        // 🔥 recargar lista
+        // recargar lista
         const nuevos = registros.filter((r) => r.id !== id);
         setRegistros(nuevos);
     };
@@ -95,30 +95,32 @@ export default function Visualizar() {
             {registros.map((r) => (
                 <div key={r.id} className="card-container">
 
-                    {/* 📸 SOLO esto se captura */}
+                    {/* SOLO esto se captura */}
                     <div
                         className="card"
                         ref={(el) => (cardRefs.current[r.id] = el)}
                     >
-                        {/* 🎨 ESTADO */}
+                        {/* ESTADO */}
                         <div className={`estado ${r.estado}`}>
                             {r.estado === "pendiente" && "Pendiente"}
                             {r.estado === "proceso" && "En proceso"}
                             {r.estado === "completo" && "Pagado"}
                         </div>
 
-                        {/* 📋 DATOS */}
+                        {/* DATOS */}
                         <table>
                             <tbody>
-                                <tr><td>Cliente:</td><td>{r.nombre}</td></tr>
+                                <tr className="datos"><td>Cliente:</td><td>{r.nombre}</td></tr>
                                 <tr><td>Producto:</td><td>{r.producto}</td></tr>
+                                <tr><td>Celular:</td><td>{r.celular || "no registrado"}</td></tr>
+                                <tr><td>Direccion:</td><td>{r.direccion || "no registrado"}</td></tr>
                                 <tr><td className="precio">Precio:</td><td className="precio">${r.precio}</td></tr>
                                 <tr><td className="abonado">Pagado:</td><td className="abonado">${r.totalPagado}</td></tr>
                                 <tr><td className="resta">Restante:</td><td className="resta">${r.restante}</td></tr>
                             </tbody>
                         </table>
 
-                        {/* 📜 PAGOS */}
+                        {/* PAGOS */}
                         <div className="mini-pagos">
                             <strong>Pagos:</strong>
 
@@ -145,7 +147,7 @@ export default function Visualizar() {
                         </div>
                     </div>
 
-                    {/* 🔘 BOTONES (FUERA del card) */}
+                    {/* BOTONES (FUERA del card) */}
                     <div className="card-buttons">
                         <button onClick={() => navigate(`/editar/${r.id}`)}>
                             Ver / Editar

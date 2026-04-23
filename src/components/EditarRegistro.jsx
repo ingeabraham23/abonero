@@ -162,11 +162,11 @@ export default function EditarRegistro() {
                             </td>
 
                             <td>
-                                <button onClick={() => guardarFecha(p.id)}>
+                                <button className="boton-guardar"  onClick={() => guardarFecha(p.id)}>
                                     Guardar
                                 </button>
 
-                                <button onClick={() => eliminarPago(p.id)}>
+                                <button className="boton-eliminar" onClick={() => eliminarPago(p.id)}>
                                     Eliminar
                                 </button>
                             </td>
